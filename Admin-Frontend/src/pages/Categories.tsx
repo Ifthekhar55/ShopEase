@@ -9,6 +9,23 @@ import { useToast } from "../context/ToastContext";
 import { Modal } from "../components/Modal";
 import { EmptyState, ErrorState, Field, PageHeader, Skeleton, Switch, Thumb } from "../components/ui";
 
+const categoryImageFallbacks: Record<string, string> = {
+  "beauty-care": "photo-1596462502278-27bfdc403348",
+  books: "photo-1495446815901-a7297e633e8d",
+  electronics: "photo-1606220945770-b5b6c2c55bf5",
+  fashion: "photo-1542291026-7eec264c27ff",
+  gaming: "photo-1606813907291-d86efa9b94db",
+  "home-living": "photo-1567538096630-e0c55bd6374c",
+  sports: "photo-1461896836934-ffe607ba8211",
+  "toys-games": "photo-1558060370-d644479cb6f7",
+};
+
+function categoryImage(category: Pick<Category, "slug" | "image">) {
+  return category.image || (categoryImageFallbacks[category.slug]
+    ? `https://images.unsplash.com/${categoryImageFallbacks[category.slug]}?auto=format&fit=crop&w=320&q=80`
+    : null);
+}
+
 function CategoryModal({ category, all, onClose, onSaved }: { category: Category | null; all: Category[]; onClose: () => void; onSaved: () => void }) {
   const toast = useToast();
   const isEdit = category !== null;
@@ -62,7 +79,7 @@ function CategoryModal({ category, all, onClose, onSaved }: { category: Category
     }
   };
 
-  const image = preview ?? category?.image ?? null;
+  const image = preview ?? (category ? categoryImage(category) : null);
 
   return (
     <Modal
@@ -151,7 +168,7 @@ export default function Categories() {
             return (
               <li key={c.id} className="card flex flex-col p-5">
                 <div className="flex items-start gap-4">
-                  <Thumb src={c.image} size={64} rounded="rounded-xl" />
+                  <Thumb src={categoryImage(c)} alt={c.name} size={64} rounded="rounded-xl" />
                   <div className="min-w-0 flex-1">
                     <h3 className="truncate text-base font-bold">{c.name}</h3>
                     <p className="font-mono text-xs text-ink-500">/{c.slug}</p>
