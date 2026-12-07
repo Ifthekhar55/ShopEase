@@ -4,7 +4,7 @@ export const SITE = {
   email: "support@shopease.com",
   phoneDisplay: "+880 1608365971",
   phoneHref: "tel:+8801608365971",
-  address: "18 No. Building, Mirzarpul Housing Society, Mirzarpul, Panchlaish, Chattogram",
+  address: "Panchlaish, Chattogram",
   hours: "Mon-Fri, 8am to 5pm",
 } as const;
 
